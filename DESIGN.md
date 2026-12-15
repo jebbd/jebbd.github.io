@@ -25,8 +25,8 @@ Minimalist, daylight-first editorial personal website built in pure static HTML,
 
 ## Typography
 
-- **Display & Headings:** `Source Serif 4` (`500`, `600`, optical sizing) — used for wordmark, hero `<h1>`, section `<h2>`, work index titles, and the contact email address.
-- **UI & Body:** `Public Sans` (`400`, `500`, `600`) — used for navigation, body copy (`16px`–`17px`, max measure `54ch`–`58ch`), buttons, and tabular dates (`font-variant-numeric: tabular-nums`).
+- **Display & Headings:** `'Futura', 'Jost', sans-serif` (`500` medium) — geometric, crisp, and light for the wordmark, hero `<h1>`, section `<h2>`, work index titles, and contact email (`Jost` is loaded from Google Fonts as a faithful geometric Futura webfont for non-Apple devices).
+- **UI & Body:** `'Albert Sans', sans-serif` (`400`, `500`, `600`) — airy geometric-humanist sans for navigation, body copy (`16px`–`17px`, max measure `54ch`–`58ch`), publication titles, buttons, and tabular dates (`font-variant-numeric: tabular-nums`).
 
 ## Structure & Components
 
