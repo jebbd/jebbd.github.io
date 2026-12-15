@@ -1,82 +1,592 @@
+/* Custom unified editorial theme for David Jebb (jebbd.github.io) */
 
-/* base variables */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&display=swap');
 
-/* Edit the CSS properties in this file to create a custom
-   Distill theme. Only edit values in the right column
-   for each row; values shown are the CSS defaults.
-   To return any property to the default,
-   you may set its value to: unset
-   All rows must end with a semi-colon.                      */
-
-/* Optional: embed custom fonts here with `@import`          */
-/* This must remain at the top of this file.                 */
-@import url('https://fonts.googleapis.com/css2?family=Raleway');
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic');
-@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@300&display=swap');
+:root {
+  --canvas:          #F7F8F7;
+  --surface:         #EDF2F2;
+  --surface-strong:  #E1EAEA;
+  --border:          #D2DEDE;
+  --ink:             #162224;
+  --ink-muted:       #3E5255;
+  --brand:           #2F4C50;
+  --brand-accent:    #35595E;
+  --brand-hover:     #21373A;
+  --on-brand:        #FFFFFF;
+  --on-brand-muted:  rgba(255, 255, 255, 0.90);
+}
 
 html {
   /*-- Main font sizes --*/
-  --title-size:      50px;
-  --body-size:       1.06rem;
+  --title-size:      2.5rem;
+  --body-size:       1.0625rem;
   --code-size:       14px;
-  --aside-size:      12px;
+  --aside-size:      13px;
   --fig-cap-size:    13px;
   /*-- Main font colors --*/
-  --title-color:     #000000;
-  --header-color:    rgba(0, 0, 0, 0.8);
-  --body-color:      rgba(0, 0, 0, 0.8);
-  --aside-color:     rgba(0, 0, 0, 0.6);
-  --fig-cap-color:   rgba(0, 0, 0, 0.6);
-  /*-- Specify custom fonts ~~~ must be imported above   --*/
-  --heading-font:    'Raleway', sans-serif;  /* edited */
-  --mono-font:       monospace;
-  --body-font:       'Commissioner', sans-serif; /* edited */
-  --navbar-font:     'Raleway', sans-serif;  /* edited */
+  --title-color:     #162224;
+  --header-color:    #162224;
+  --body-color:      #162224;
+  --aside-color:     #3E5255;
+  --fig-cap-color:   #3E5255;
+  /*-- Custom fonts --*/
+  --heading-font:    'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono-font:       ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --body-font:       'Commissioner', -apple-system, BlinkMacSystemFont, sans-serif;
+  --navbar-font:     'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color:  var(--canvas);
+  color:             var(--ink);
+  scroll-behavior:   smooth;
 }
 
-/*-- ARTICLE METADATA --*/
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+::selection {
+  background: rgba(47, 76, 80, 0.18);
+  color: var(--ink);
+}
+
+/* Accessible focus rings across light surfaces */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/*-- ARTICLE METADATA & APPENDIX (WCAG AA compliant) --*/
 d-byline {
-  --heading-size:    0.6rem;
-  --heading-color:   rgba(0, 0, 0, 0.5);
-  --body-size:       0.8rem;
-  --body-color:      rgba(0, 0, 0, 0.8);
+  --heading-size:    0.7rem;
+  --heading-color:   #3E5255;
+  --body-size:       0.85rem;
+  --body-color:      #162224;
+  border-color:      var(--border);
 }
 
-/*-- ARTICLE TABLE OF CONTENTS --*/
 .d-contents {
   --heading-size:    18px;
-  --contents-size:   13px;
+  --contents-size:   14px;
 }
 
-/*-- ARTICLE APPENDIX --*/
 d-appendix {
   --heading-size:    15px;
-  --heading-color:   rgba(0, 0, 0, 0.65);
-  --text-size:       0.8em;
-  --text-color:      rgba(0, 0, 0, 0.5);
+  --heading-color:   #162224;
+  --text-size:       0.85em;
+  --text-color:      #3E5255;
+  border-top-color:  var(--border);
 }
 
-/*-- WEBSITE HEADER + FOOTER --*/
-/* These properties only apply to Distill sites and blogs  */
-
+/*-- WEBSITE HEADER --*/
 .distill-site-header {
-  --title-size:       18px;
-  --text-color:       rgba(255, 255, 255, 0.8); 
-  --text-size:        15px;
-  --hover-color:      white;
-  --bkgd-color:       #4C6F74;
+  --title-size:      18px;
+  --text-color:      rgba(255, 255, 255, 0.92);
+  --text-size:       15px;
+  --hover-color:     #FFFFFF;
+  --bkgd-color:      #2F4C50;
+  box-shadow:        0 1px 0 rgba(22, 34, 36, 0.08);
 }
 
+.distill-site-header .title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.distill-site-header a,
+.distill-site-header .nav-dropbtn {
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.distill-site-header a:focus-visible,
+.distill-site-header button:focus-visible,
+.distill-site-header .nav-dropdown .nav-dropbtn:focus-visible {
+  outline: 2px solid #FFFFFF !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.distill-site-header a[aria-current="page"],
+.distill-site-header a.is-active {
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 #FFFFFF;
+}
+
+/* Dropdown panel polish */
+.distill-site-header .nav-dropdown .nav-dropbtn {
+  font-family: var(--navbar-font);
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+}
+
+.distill-site-header .nav-dropdown .nav-dropbtn:hover {
+  color: #FFFFFF;
+}
+
+.distill-site-header .nav-dropdown.is-open .nav-dropdown-content {
+  display: block;
+}
+
+.distill-site-header .nav-dropdown-content {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px -10px rgba(22, 34, 36, 0.22);
+  padding: 6px;
+  min-width: 170px;
+}
+
+.distill-site-header .nav-dropdown-content a {
+  color: var(--ink) !important;
+  border-radius: 5px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.distill-site-header .nav-dropdown-content a:hover,
+.distill-site-header .nav-dropdown-content a:focus-visible {
+  background-color: var(--surface);
+  color: var(--brand-hover) !important;
+}
+
+.distill-site-header .nav-dropdown-content a:focus-visible {
+  outline: 2px solid var(--brand) !important;
+  outline-offset: -2px;
+}
+
+/* Mobile header & toggle fixes */
+.distill-site-header .nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+  .distill-site-header .nav-toggle {
+    display: inline-flex;
+  }
+
+  .distill-site-header.responsive {
+    min-height: auto !important;
+    padding-bottom: 16px;
+  }
+
+  .distill-site-header.responsive a[aria-current="page"],
+  .distill-site-header.responsive a.is-active {
+    box-shadow: none;
+    background-color: rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+  }
+
+  .distill-site-header.responsive .nav-dropdown-content {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: none;
+  }
+
+  .distill-site-header.responsive .nav-dropdown-content a {
+    color: #FFFFFF !important;
+  }
+}
+
+/*-- WEBSITE FOOTER --*/
 .distill-site-footer {
-  --text-color:       rgba(255, 255, 255, 0.8);
-  --text-size:        15px;
-  --hover-color:      #4C6F74;
-  --bkgd-color:       #4C6F74;
+  --text-color:      rgba(255, 255, 255, 0.92);
+  --text-size:       14px;
+  --hover-color:     #FFFFFF;
+  --bkgd-color:      #2F4C50;
+  margin-top:        4rem;
+  padding:           1.75rem 1.5rem;
+  border-top:        1px solid rgba(255, 255, 255, 0.12);
 }
 
-/*-- Additional custom styles --*/
-/* Add any additional CSS rules below                      */
-/* Change link appearance */
+.distill-site-footer .footer-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.distill-site-footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.distill-site-footer a {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.distill-site-footer a:hover {
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.75);
+}
+
+.distill-site-footer a:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/*-- EDITORIAL TYPOGRAPHY & ARTICLE SURFACES --*/
+d-title {
+  background-color: var(--canvas);
+  padding-top: 5.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+d-title h1 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+d-title p {
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+d-article {
+  background-color: var(--canvas);
+  border-top: none;
+  padding-top: 2rem;
+}
+
+d-article p {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  color: var(--ink);
+  max-width: 66ch;
+}
+
+d-article h2 {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+}
+
 d-article a {
-  color: #4C6F74;
+  color: var(--brand-accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(53, 89, 94, 0.4);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+d-article a:hover {
+  color: var(--brand-hover);
+  text-decoration-color: var(--brand-hover);
+}
+
+/* Hide Distill's stray empty syntax-highlighting artifact */
+d-article .sourceCode#cb1,
+d-article pre.distill-force-highlighting-css {
+  display: none;
+}
+
+/*-- HOME PAGE: HIDE DEFAULT d-title AND RENDER BESPOKE HERO --*/
+body.is-home d-title,
+body:has(.home-shell) d-title {
+  display: none;
+}
+
+body.is-home d-article,
+body:has(.home-shell) d-article {
+  padding-top: 5.75rem;
+  display: block;
+}
+
+.home-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(220px, 276px);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding: 1.25rem 0 2.75rem;
+  animation: hero-enter 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid {
+    animation: none;
+  }
+}
+
+.hero-name {
+  font-family: var(--heading-font);
+  font-size: clamp(2.35rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--ink);
+  margin: 0 0 0.85rem 0;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  font-family: var(--body-font);
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--brand);
+  margin: 0 0 1rem 0;
+  max-width: 54ch;
+}
+
+.hero-summary {
+  font-size: 1.03rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+  margin: 0 0 1.75rem 0;
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--body-font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.btn-link-primary {
+  background-color: var(--brand);
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--brand);
+}
+
+.btn-link-primary:hover {
+  background-color: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #FFFFFF !important;
+}
+
+.btn-link-secondary {
+  background-color: transparent;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--border);
+}
+
+.btn-link-secondary:hover {
+  background-color: var(--surface);
+  border-color: var(--brand-accent);
+  color: var(--brand-hover) !important;
+}
+
+.btn-copy-email {
+  background-color: transparent;
+  color: var(--ink-muted);
+  border: 1.5px solid transparent;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-family: var(--body-font);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.btn-copy-email:hover {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.hero-portrait-wrap {
+  justify-self: end;
+}
+
+.hero-portrait {
+  display: block;
+  width: 276px;
+  height: 276px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 18px 36px -14px rgba(22, 34, 36, 0.24);
+}
+
+/* Editorial Focus Section on Home */
+.focus-section {
+  border-top: 1px solid var(--border);
+  padding-top: 2.25rem;
+  padding-bottom: 1rem;
+}
+
+.focus-heading {
+  font-family: var(--heading-font);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 1.25rem 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.focus-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  margin: 0 0 2rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-item h3 {
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.4rem 0;
+}
+
+.focus-item p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.home-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--brand-accent);
+  text-decoration: none !important;
+  border-bottom: 1.5px solid rgba(53, 89, 94, 0.35);
+  padding-bottom: 2px;
+}
+
+.home-more-link:hover {
+  color: var(--brand-hover);
+  border-bottom-color: var(--brand-hover);
+}
+
+/* About page bottom connect strip */
+.page-connect {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-connect-label {
+  font-family: var(--heading-font);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--ink);
+  margin: 0;
+}
+
+.page-connect-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  body.is-home d-article,
+  body:has(.home-shell) d-article {
+    padding-top: 5.25rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-portrait-wrap {
+    order: -1;
+    justify-self: start;
+  }
+
+  .hero-portrait {
+    width: 184px;
+    height: 184px;
+  }
+
+  .focus-list {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
 }

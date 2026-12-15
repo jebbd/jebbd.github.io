@@ -1,9 +1,11 @@
 name: "jebb_distilled"
 title: "David Jebb"
 description: |
-  David Jebb
+  David Jebb — Bioinformatician and Principal Data Scientist based in Dublin, Ireland.
+favicon: images/favicon.svg
 output_dir: "docs"
 theme: jebb.css
+exclude: ["david_jebb.png"]
 navbar:
   right:
     - text: "Home"

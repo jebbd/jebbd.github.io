@@ -1,11 +1,29 @@
 ---
 title: "About"
+lang: en
 description: |
+  Background in comparative genomics, Bat1K genome annotation, sequencing bioinformatics, and data science leadership in Dublin, Ireland.
 output: distill::distill_article
 ---
 
-I am bioinformatician and data scientist based in Dublin, Ireland. 
+I am a bioinformatician and data scientist based in Dublin, Ireland.
+
+## Industry & Data Science
+
+In 2021, I took up a position as a Bioinformatician and Principal Data Scientist with Optum Ireland. Prior to that, in 2019, I joined the sequencing lab at Genuity Science where my role covered bioinformatics, data science, and cloud management.
+
+## Academic Research
 
 During my PhD I studied the evolution and mitochondrial genetics of extreme longevity in bats, before moving on to a postdoc in [Dr. Michael Hiller's lab](https://www.mpi-cbg.de/research-groups/current-groups/michael-hiller/group-members/) at the Centre for Systems Biology in Dresden. In Dresden, I worked on the evolution of gene losses in mammals and on genome annotation for the [Bat1K](https://bat1k.com/) and other projects.
 
-In 2019, I joined the sequencing lab at Genuity Science where my role covers bioinformatics, data science and cloud management. In 2021, I took up a position as a Bioinformatician and Principal Data Scientist with Optum Ireland.
+```{=html}
+<div class="page-connect" aria-label="Connect">
+  <p class="page-connect-label">Get in touch or explore publications &amp; code</p>
+  <div class="page-connect-links">
+    <a class="btn-link btn-link-primary" href="https://scholar.google.com/citations?user=7XV6vGsAAAAJ">Publications</a>
+    <a class="btn-link btn-link-secondary" href="https://github.com/jebbd">GitHub</a>
+    <a class="btn-link btn-link-secondary" href="https://www.linkedin.com/in/david-jebb-22447a5a/">LinkedIn</a>
+    <a class="btn-link btn-link-secondary" href="mailto:jebbd@tcd.ie">jebbd@tcd.ie</a>
+  </div>
+</div>
+```

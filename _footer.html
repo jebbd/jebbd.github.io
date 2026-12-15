@@ -1,0 +1,113 @@
+<footer class="footer-inner" role="contentinfo">
+  <span>David Jebb &middot; Dublin, Ireland</span>
+  <nav class="footer-links" aria-label="Footer links">
+    <a href="https://scholar.google.com/citations?user=7XV6vGsAAAAJ">Publications</a>
+    <a href="https://github.com/jebbd">GitHub</a>
+    <a href="https://www.linkedin.com/in/david-jebb-22447a5a/">LinkedIn</a>
+    <a href="mailto:jebbd@tcd.ie">jebbd@tcd.ie</a>
+  </nav>
+</footer>
+<script>
+(function () {
+  if (!document.documentElement.getAttribute('lang')) {
+    document.documentElement.setAttribute('lang', 'en');
+  }
+
+  var article = document.querySelector('d-article');
+  if (article && !document.querySelector('main, [role="main"]')) {
+    article.setAttribute('role', 'main');
+  }
+
+  if (document.querySelector('.home-shell')) {
+    document.body.classList.add('is-home');
+    var dTitle = document.querySelector('d-title');
+    if (dTitle) dTitle.remove();
+  }
+
+  // Mark active navigation link
+  var path = window.location.pathname.split('/').pop() || 'index.html';
+  var navLinks = document.querySelectorAll('.distill-site-header a[href]');
+  navLinks.forEach(function (link) {
+    if (link.classList.contains('title')) return;
+    var href = (link.getAttribute('href') || '').split('/').pop();
+    if (href === path || (path === '' && href === 'index.html')) {
+      link.setAttribute('aria-current', 'page');
+      link.classList.add('is-active');
+    }
+  });
+
+  // Upgrade mobile menu toggle for accessibility + crisp SVG icon
+  var header = document.querySelector('.distill-site-header');
+  var toggle = document.querySelector('.distill-site-header .nav-toggle');
+  if (toggle && header) {
+    toggle.setAttribute('role', 'button');
+    toggle.setAttribute('aria-label', 'Toggle navigation menu');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+      '<path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+      '</svg>';
+    toggle.addEventListener('click', function () {
+      window.setTimeout(function () {
+        var expanded = header.classList.contains('responsive');
+        toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      }, 0);
+    });
+  }
+
+  // Accessible dropdown attributes & Escape dismissal
+  var dropBtns = document.querySelectorAll('.distill-site-header .nav-dropbtn');
+  dropBtns.forEach(function (btn) {
+    btn.setAttribute('aria-haspopup', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    var dropdown = btn.closest('.nav-dropdown');
+    if (dropdown) {
+      dropdown.addEventListener('mouseenter', function () {
+        btn.setAttribute('aria-expanded', 'true');
+      });
+      dropdown.addEventListener('mouseleave', function () {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      btn.addEventListener('click', function () {
+        var open = dropdown.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (header && header.classList.contains('responsive')) {
+      header.classList.remove('responsive');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    }
+    dropBtns.forEach(function (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      var dropdown = btn.closest('.nav-dropdown');
+      if (dropdown) dropdown.classList.remove('is-open');
+      if (document.activeElement && dropdown && dropdown.contains(document.activeElement)) {
+        btn.focus();
+      }
+    });
+  });
+
+  // Copy-email button with polite feedback
+  var copyBtn = document.querySelector('.btn-copy-email');
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener('click', function () {
+      var email = copyBtn.getAttribute('data-email');
+      if (!email) return;
+      navigator.clipboard.writeText(email).then(function () {
+        var original = copyBtn.textContent;
+        copyBtn.textContent = 'Copied!';
+        window.setTimeout(function () {
+          copyBtn.textContent = original;
+        }, 1800);
+      });
+    });
+  }
+})();
+</script>

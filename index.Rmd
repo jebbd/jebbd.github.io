@@ -1,21 +1,58 @@
 ---
 title: "David Jebb"
-image: "david_jebb.png"
-color1: "#4c6f74"
-color2: "#a3b4b7"
-angle: 15
-links:
-  - label: LinkedIn
-    url: "https://www.linkedin.com/in/david-jebb-22447a5a/"
-  - label: Publications
-    url: "https://scholar.google.com/citations?user=7XV6vGsAAAAJ"
-  - label: Github
-    url: "https://github.com/jebbd"
-  - label: Email
-    url: "mailto:jebbd@tcd.ie"
+lang: en
+description: |
+  Bioinformatician and Principal Data Scientist based in Dublin, Ireland. Comparative genomics, Bat1K genome annotation, cloud bioinformatics, and open-source R tooling.
 site: distill::distill_website
-output:
-  postcards::onofre
+output: distill::distill_article
 ---
- 
-I am a bioinformatician and data scientist based in Dublin, Ireland.
+
+```{=html}
+<div class="home-shell">
+  <section class="hero-grid" aria-labelledby="hero-heading">
+    <div class="hero-content">
+      <h1 id="hero-heading" class="hero-name">David Jebb</h1>
+      <p class="hero-lead">Bioinformatician and Principal Data Scientist based in Dublin, Ireland.</p>
+      <p class="hero-summary">
+        Working across comparative genomics, sequencing bioinformatics, and cloud-scale data science&mdash;from bat longevity and Bat1K genome annotation to industry leadership and open-source R tooling.
+      </p>
+      <div class="hero-actions" aria-label="Primary links">
+        <a class="btn-link btn-link-primary" href="https://scholar.google.com/citations?user=7XV6vGsAAAAJ">Publications</a>
+        <a class="btn-link btn-link-secondary" href="https://github.com/jebbd">GitHub</a>
+        <a class="btn-link btn-link-secondary" href="https://www.linkedin.com/in/david-jebb-22447a5a/">LinkedIn</a>
+        <a class="btn-link btn-link-secondary" href="mailto:jebbd@tcd.ie">Email</a>
+        <button type="button" class="btn-copy-email" data-email="jebbd@tcd.ie" aria-label="Copy email address jebbd@tcd.ie">Copy email</button>
+      </div>
+    </div>
+    <div class="hero-portrait-wrap">
+      <img
+        src="images/david_jebb.jpg"
+        alt="Portrait of David Jebb"
+        width="276"
+        height="276"
+        class="hero-portrait"
+        decoding="async"
+      >
+    </div>
+  </section>
+
+  <section class="focus-section" aria-labelledby="focus-heading">
+    <h2 id="focus-heading" class="focus-heading">Focus &amp; Work</h2>
+    <ul class="focus-list">
+      <li class="focus-item">
+        <h3>Data Science &amp; Bioinformatics</h3>
+        <p>Bioinformatician and Principal Data Scientist at Optum Ireland, following sequencing, data science, and cloud management at Genuity Science.</p>
+      </li>
+      <li class="focus-item">
+        <h3>Comparative Genomics</h3>
+        <p>PhD on extreme longevity and mitochondrial genetics in bats; postdoctoral research in Michael Hiller's lab (CSBD Dresden) on mammalian gene loss and <a href="https://bat1k.com/">Bat1K</a> genome annotation.</p>
+      </li>
+      <li class="focus-item">
+        <h3>Open-Source R Packages</h3>
+        <p>Building R tooling including <a href="https://jebbd.github.io/eightdegrees/">eightdegrees</a>, with additional packages added over time in the Packages menu.</p>
+      </li>
+    </ul>
+    <a class="home-more-link" href="about.html">Read full background &rarr;</a>
+  </section>
+</div>
+```
