@@ -10,18 +10,21 @@ Minimalist, daylight-first editorial personal website built in pure static HTML,
 
 ## Color Tokens (`docs/styles.css`)
 
+Anchored on vibrant teal (`#008A97`) with an AA-compliant text companion (`#007480`) and subtly teal-tinted neutrals.
+
 | Token | Hex | Role | Contrast |
 |---|---|---|---|
-| `--ground` | `#F5F6F3` | Primary mineral-linen canvas | Base |
-| `--surface` | `#ECEFE9` | Subtle hover & index surface | Subtle tint |
+| `--ground` | `#F4F7F7` | Primary airy mineral-teal canvas | Base |
+| `--surface` | `#E9F0F1` | Subtle hover & index surface | Subtle tint |
 | `--surface-raised` | `#FFFFFF` | Floating dropdown panel | Crisp lift |
-| `--rule` | `#D6DDD5` | 1px section & ledger hairlines | Structural |
-| `--rule-strong` | `#BDC7BC` | Secondary button borders | Interactive |
-| `--ink` | `#16201D` | Primary spruce-charcoal text | 15.6:1 on `--ground` (AAA) |
-| `--ink-muted` | `#45544F` | Secondary & metadata text | 7.4:1 on `--ground` (AAA) |
-| `--accent` | `#26534C` | Coastal spruce-teal links & primary CTA | 8.3:1 on `--ground` (AAA) |
-| `--accent-hover` | `#1A3B36` | Hover state for accent controls | 11.6:1 on `--ground` (AAA) |
-| `--on-accent` | `#F5F6F3` | Text on primary CTA button | 8.3:1 on `--accent` (AAA) |
+| `--rule` | `#D0DDDF` | 1px section & ledger hairlines | Structural |
+| `--rule-strong` | `#B3C7CA` | Secondary button borders | Interactive |
+| `--ink` | `#132326` | Primary deep-teal-charcoal text | 15.2:1 on `--ground` (AAA) |
+| `--ink-muted` | `#40575B` | Secondary & metadata text | 7.2:1 on `--ground` (AAA) |
+| `--accent-brand` | `#008A97` | Vibrant teal for hero lead, focus rings, underlines & favicon | 3.84:1 on `--ground` (AA large/UI) |
+| `--accent` | `#007480` | Accessible teal for small links & primary CTA fill | 5.12:1 on `--ground` (AA) |
+| `--accent-hover` | `#005B64` | Hover state for accent controls | 7.1:1 on `--ground` (AAA) |
+| `--on-accent` | `#FFFFFF` | Text on primary CTA button | 5.52:1 on `--accent` (AA) |
 
 ## Typography
 

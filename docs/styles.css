@@ -1,23 +1,24 @@
 /* ==========================================================================
    David Jebb — Minimalist Editorial Design System
-   Bright mineral ground, coastal spruce-teal accent, Futura/Jost + Albert Sans
+   Bright mineral ground, vibrant teal (#008A97 / #007480) accent, Futura/Jost + Albert Sans
    ========================================================================== */
 
 :root {
-  /* Palette */
-  --ground:          #F5F6F3;
-  --ground-glass:    rgba(245, 246, 243, 0.92);
-  --surface:         #ECEFE9;
+  /* Palette (anchored on #008A97 teal) */
+  --ground:          #F4F7F7;
+  --ground-glass:    rgba(244, 247, 247, 0.92);
+  --surface:         #E9F0F1;
   --surface-raised:  #FFFFFF;
-  --rule:            #D6DDD5;
-  --rule-strong:     #BDC7BC;
+  --rule:            #D0DDDF;
+  --rule-strong:     #B3C7CA;
 
-  --ink:             #16201D;
-  --ink-muted:       #45544F;
-  --accent:          #26534C;
-  --accent-hover:    #1A3B36;
-  --accent-tint:     rgba(38, 83, 76, 0.08);
-  --on-accent:       #F5F6F3;
+  --ink:             #132326;
+  --ink-muted:       #40575B;
+  --accent-brand:    #008A97;
+  --accent:          #007480;
+  --accent-hover:    #005B64;
+  --accent-tint:     rgba(0, 138, 151, 0.10);
+  --on-accent:       #FFFFFF;
 
   /* Typography */
   --font-display:    'Futura', 'Jost', 'Century Gothic', sans-serif;
@@ -69,7 +70,7 @@ img {
 a {
   color: var(--accent);
   text-decoration: underline;
-  text-decoration-color: rgba(38, 83, 76, 0.35);
+  text-decoration-color: rgba(0, 138, 151, 0.45);
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.25px;
   transition: color 160ms ease, text-decoration-color 160ms ease;
@@ -81,12 +82,12 @@ a:hover {
 }
 
 ::selection {
-  background: rgba(38, 83, 76, 0.16);
+  background: rgba(0, 138, 151, 0.18);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-brand);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -361,7 +362,7 @@ a:hover {
   font-size: clamp(1.125rem, 2vw, 1.275rem);
   font-weight: 500;
   line-height: 1.48;
-  color: var(--accent);
+  color: var(--accent-brand);
   max-width: 46ch;
 }
 
@@ -499,8 +500,8 @@ a:hover {
 .ledger-row {
   display: grid;
   grid-template-columns: 142px minmax(0, 1fr);
-  gap: 0.5rem 1.75rem;
-  padding: 1.5rem 0;
+  gap: 0.35rem 1.75rem;
+  padding: 1.05rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -534,31 +535,6 @@ a:hover {
   margin: 0;
   font-size: 0.95rem;
   color: var(--accent);
-}
-
-.ledger-note {
-  margin: 0.55rem 0 0 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--ink-muted);
-  max-width: 58ch;
-}
-
-.ledger-bullets {
-  margin: 0.65rem 0 0 0;
-  padding-left: 1.1rem;
-  font-size: 0.95rem;
-  line-height: 1.62;
-  color: var(--ink-muted);
-  max-width: 58ch;
-}
-
-.ledger-bullets li {
-  margin-bottom: 0.45rem;
-}
-
-.ledger-bullets li:last-child {
-  margin-bottom: 0;
 }
 
 /* ==========================================================================

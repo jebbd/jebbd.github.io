@@ -137,4 +137,80 @@
       });
     });
   });
+
+  // 6. Live citation & h-index metrics from OpenAlex via ORCID (with static fallback)
+  var metricsEl = document.querySelector('[data-scholar-metrics]');
+  if (metricsEl && 'fetch' in window) {
+    var orcid = metricsEl.getAttribute('data-orcid');
+    var citationsEl = metricsEl.querySelector('[data-citations]');
+    var hIndexEl = metricsEl.querySelector('[data-hindex]');
+    var cacheKey = 'openalex_metrics_' + orcid;
+
+    var minCitations = citationsEl
+      ? parseInt((citationsEl.textContent || '').replace(/[^0-9]/g, ''), 10) || 0
+      : 0;
+    var minHIndex = hIndexEl
+      ? parseInt((hIndexEl.textContent || '').replace(/[^0-9]/g, ''), 10) || 0
+      : 0;
+
+    function applyMetrics(citations, hIndex) {
+      if (typeof citations !== 'number' || typeof hIndex !== 'number') return;
+      var bestCitations = Math.max(citations, minCitations);
+      var bestHIndex = Math.max(hIndex, minHIndex);
+      if (citationsEl) citationsEl.textContent = new Intl.NumberFormat('en-US').format(bestCitations);
+      if (hIndexEl) hIndexEl.textContent = String(bestHIndex);
+      if (citations >= minCitations || hIndex >= minHIndex) {
+        metricsEl.setAttribute('title', 'Live citation metrics via OpenAlex (ORCID ' + orcid + ')');
+      }
+    }
+
+    var cached = null;
+    try {
+      cached = JSON.parse(window.sessionStorage.getItem(cacheKey) || 'null');
+    } catch (_) {
+      cached = null;
+    }
+
+    if (cached && typeof cached.citations === 'number' && typeof cached.hIndex === 'number') {
+      applyMetrics(cached.citations, cached.hIndex);
+    } else if (orcid) {
+      var controller = 'AbortController' in window ? new AbortController() : null;
+      var timeoutId = controller
+        ? window.setTimeout(function () { controller.abort(); }, 6000)
+        : null;
+
+      window
+        .fetch(
+          'https://api.openalex.org/authors/https://orcid.org/' +
+            encodeURIComponent(orcid) +
+            '?select=cited_by_count,summary_stats',
+          controller ? { signal: controller.signal } : undefined
+        )
+        .then(function (res) {
+          if (!res.ok) throw new Error('OpenAlex HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var citations = data && data.cited_by_count;
+          var hIndex = data && data.summary_stats && data.summary_stats.h_index;
+          if (typeof citations === 'number' && typeof hIndex === 'number') {
+            applyMetrics(citations, hIndex);
+            try {
+              window.sessionStorage.setItem(
+                cacheKey,
+                JSON.stringify({ citations: citations, hIndex: hIndex })
+              );
+            } catch (_) {
+              // Ignore storage quota / privacy mode errors
+            }
+          }
+        })
+        .catch(function () {
+          // Keep static fallback silently on network or offline errors
+        })
+        .finally(function () {
+          if (timeoutId) window.clearTimeout(timeoutId);
+        });
+    }
+  }
 })();
