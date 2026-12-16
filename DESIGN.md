@@ -33,11 +33,11 @@ Anchored on vibrant teal (`#008A97`) with an AA-compliant text companion (`#0074
 
 ## Structure & Components
 
-- **Sticky Header:** Translucent mineral ground (`rgba(245, 246, 243, 0.92)` with `backdrop-filter: blur(10px)`), hairline border on scroll, scrollspy active states, accessible `Packages` dropdown (`#packages-menu`), and compact mobile drawer (`≤ 680px`).
-- **Hero:** Asymmetric 2-column grid (`1.45fr` copy left, `310px` 1:1 rounded portrait right so gaze leads inward toward copy).
-- **Background Ledger:** Two-column editorial grid with tabular date periods (`2021–`, `2019–2021`, `Postdoc`, `PhD`) separated by 1px rules.
-- **Work & Packages Index:** Full-width interactive hairline rows with subtle surface hover and gliding north-east SVG arrow.
-- **Contact & Footer:** Direct `mailto:` link, one-click `Copy address` button with `aria-live="polite"` feedback, and quiet colophon footer.
+- **Sticky Top Bar:** Translucent mineral ground (`rgba(244, 247, 247, 0.92)` with `backdrop-filter: blur(10px)`), `Dublin, Ireland` wordmark, scrollspy active states, accessible `Packages` dropdown (`#packages-menu`), and compact mobile drawer (`≤ 680px`).
+- **Swiss Futura Masthead:** Full-width `DAVID JEBB` display title over a `2px` `#008A97` rule, split by a 1px vertical hairline between the highlighted decision-making thesis + bio + action links on the left, and the `djebb_2026.jpg` portrait + live OpenAlex citation/h-index metric strip (`1,779` / `13` floor) on the right.
+- **Experience Branch Timeline:** Phylogenetic-inspired stepped SVG branch timeline connecting career roles (`Director Data Science`, `Principal Data Scientist`, `Laboratory Bioinformatician`, `Postdoctoral Researcher`).
+- **Selected Publications:** Hairline-ruled bibliography with teal journal/year pill badges and a `Compact view` / `Full citations` toggle.
+- **Bottom Side-by-Side Panes:** Two equal columns separated by a 1px vertical hairline — `Packages & Code` (`eightdegrees`, `GitHub`) on the left, and `Contact` (`jebbdaithi@gmail.com` + one-click `Copy address` button) on the right.
 
 ## Maintaining Without R
 

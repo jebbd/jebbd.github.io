@@ -213,4 +213,17 @@
         });
     }
   }
+
+  // 7. Publications compact / full citations toggle
+  var pubSection = document.querySelector('[data-pub-section]');
+  var pubToggle = document.querySelector('[data-pub-toggle]');
+  var pubList = document.querySelector('[data-pub-list]');
+  if (pubToggle && pubList) {
+    pubToggle.addEventListener('click', function () {
+      var isCompact = pubList.classList.toggle('is-compact');
+      if (pubSection) pubSection.classList.toggle('is-compact', isCompact);
+      pubToggle.setAttribute('aria-pressed', isCompact ? 'true' : 'false');
+      pubToggle.textContent = isCompact ? 'Full citations' : 'Compact view';
+    });
+  }
 })();
