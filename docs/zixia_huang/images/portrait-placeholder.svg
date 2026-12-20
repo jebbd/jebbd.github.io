@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" fill="none" role="img" aria-label="Genomic monogram for Dr. Zixia Huang">
+  <rect width="264" height="264" fill="#E8EEF4"/>
+  <!-- Subtle comparative synteny & phylogenetic tracks -->
+  <g stroke="#B8C8D8" stroke-width="1.5" stroke-linecap="square">
+    <path d="M24 52 H240"/>
+    <path d="M24 92 H240"/>
+    <path d="M24 172 H240"/>
+    <path d="M24 212 H240"/>
+    <path d="M72 52 V92M164 52 V92M112 172 V212M204 172 V212" stroke-dasharray="3 3"/>
+  </g>
+  <!-- Highlighted conserved synteny blocks -->
+  <rect x="44" y="46" width="56" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.22"/>
+  <rect x="136" y="46" width="58" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.35"/>
+  <rect x="44" y="86" width="56" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.22"/>
+  <rect x="148" y="86" width="58" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.35"/>
+  <rect x="84" y="166" width="58" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.30"/>
+  <rect x="176" y="166" width="46" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.18"/>
+  <rect x="84" y="206" width="58" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.30"/>
+  <rect x="184" y="206" width="46" height="12" rx="3" fill="#1D5B8C" fill-opacity="0.18"/>
+  <!-- Centered monogram -->
+  <rect x="80" y="100" width="104" height="64" rx="8" fill="#F4F6F8" fill-opacity="0.94" stroke="#C5D2DF" stroke-width="1"/>
+  <text x="132" y="142" text-anchor="middle" font-family="Futura, Jost, sans-serif" font-size="30" font-weight="500" letter-spacing="2" fill="#1D5B8C">ZH</text>
+</svg>
