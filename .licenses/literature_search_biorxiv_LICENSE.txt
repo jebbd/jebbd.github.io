@@ -1,0 +1,2 @@
+User notified to check the terms at https://api.biorxiv.org/ and https://www.biorxiv.org/content/about-biorxiv and to always check the license of the papers retrieved by the skill for any restrictions.
+Timestamp: 2026-12-20T21:05:00Z

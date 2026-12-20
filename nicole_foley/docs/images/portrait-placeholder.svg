@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" fill="none" role="img" aria-label="Phylogenetic monogram for Nicole M. Foley">
+  <rect width="264" height="264" fill="#E9F1EF"/>
+  <!-- Subtle stepped phylogenetic cladogram background -->
+  <g stroke="#B8CECA" stroke-width="1.5" stroke-linecap="square">
+    <path d="M24 132 H64 V68 H116 V44 H228"/>
+    <path d="M116 68 V92 H172 V76 H228"/>
+    <path d="M172 92 V108 H228"/>
+    <path d="M64 132 V196 H128 V164 H228"/>
+    <path d="M128 196 V220 H184 V204 H228"/>
+    <path d="M184 220 V236 H228"/>
+  </g>
+  <!-- Highlighted evolutionary branch -->
+  <path d="M24 132 H64 V68 H116 V44 H228" stroke="#0F766E" stroke-width="2" stroke-opacity="0.45"/>
+  <circle cx="228" cy="44" r="3.5" fill="#0F766E"/>
+  <circle cx="228" cy="76" r="3" fill="#F5F7F6" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="228" cy="108" r="3" fill="#F5F7F6" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="228" cy="164" r="3" fill="#F5F7F6" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="228" cy="204" r="3" fill="#F5F7F6" stroke="#0F766E" stroke-width="1.5"/>
+  <circle cx="228" cy="236" r="3" fill="#F5F7F6" stroke="#0F766E" stroke-width="1.5"/>
+  <!-- Centered monogram -->
+  <rect x="74" y="100" width="116" height="64" rx="8" fill="#F5F7F6" fill-opacity="0.92" stroke="#C5D8D4" stroke-width="1"/>
+  <text x="132" y="142" text-anchor="middle" font-family="Futura, Jost, sans-serif" font-size="30" font-weight="500" letter-spacing="2" fill="#0F766E">NMF</text>
+</svg>

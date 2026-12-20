@@ -1,0 +1,2 @@
+User notified to check the terms at https://pubmed.ncbi.nlm.nih.gov/disclaimer/ and https://www.ncbi.nlm.nih.gov/home/about/policies/ and to always check the license of the papers retrieved by the skill for any restrictions.
+Timestamp: 2026-12-20T21:05:00Z
