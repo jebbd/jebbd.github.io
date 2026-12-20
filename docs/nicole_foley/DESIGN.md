@@ -1,6 +1,6 @@
 # Design System — Nicole M. Foley (Step 1 Personal CV & Step 2 Lab Expansion)
 
-Minimalist, daylight-first Swiss-editorial personal academic website built in pure static HTML, CSS, and vanilla JS under `nicole_foley/docs/`.
+Minimalist, daylight-first Swiss-editorial personal academic website built in pure static HTML, CSS, and vanilla JS under `docs/nicole_foley/`.
 
 ## Visual Direction
 
